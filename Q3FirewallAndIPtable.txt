@@ -1,0 +1,100 @@
+Experiment no. 3: To study and configure a Linux system as a firewall using iptables
+
+Step 1: Open Terminal
+        Press Ctrl+Alt+T
+
+Step 2: Switch to Root Mode
+        sudo -I (or sudo su)
+
+Step 3: Check if iptables is installed
+        iptables --version
+        if not installed, install using
+        sudo apt-get install iptables -y
+
+Step 4: View existing firewall rules
+        iptables -L
+
+Step 5: Set default policy to DROP
+        iptables -P INPUT DROP
+        iptables -P FORWARD DROP
+        iptables -P OUTPUT DROP
+
+Step 6: Allow established and related connections
+        iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT  (This allows incoming packets that belong to existing or related connections.)
+        iptables -A OUTPUT -m conntrack --ctstate ESTABLISHED -j ACCEPT (This allows outgoing packets that belong to already established connections.)
+
+Step 7: Allow SSH (port 22)
+        iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT (Allow incoming SSH connections and their ongoing communication.)
+        iptables -A OUTPUT -p tcp --sport 22 -m conntrack --ctstate ESTABLISHED -j ACCEPT (Allow outgoing packets that are part of an already established SSH connection.)
+
+Step 8: Allow HTTP & HTTPS
+        iptables -A INPUT -p tcp -m multiport --dports 80,443 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT (Allow incoming web requests on ports 80 (HTTP) and 443 (HTTPS) — and also allow ongoing responses in those connections.)
+        iptables -A OUTPUT -p tcp -m multiport --sports 80,443 -m conntrack --ctstate ESTABLISHED -j ACCEPT (Allow outgoing traffic from your web server (the responses to clients) for established web sessions.)
+
+Step 9: Verify rules
+        iptables -L -v
+
+Step 10: Save rules
+         iptables-save > /etc/iptables/rules.v4
+
+Step 11: Explain to examiner
+         Sir, Default policy DROP hai, sirf zaruri ports (SSH,HTTP,HTTPS) allowed kiye hain - system is secure
+
+Common Problems that might occur:
+                                 Permission denied -> Run: sudo -I
+                                 Command not found -> Install: sudo apt install iptables -y
+                                 No output -> Run: iptables -L -v
+
+
+
+
+
+
+or 
+
+
+
+
+step1:
+sudo iptables -L
+
+step2:
+sudo iptables -A INPUT -m conntrack --ctstate ESTABLISHED,RELATED -j ACCEPT
+
+step3:
+sudo iptables -A OUTPUT -m conntrack --ctstate ESTABLISHED -j ACCEPT
+
+step4:
+sudo iptables -A INPUT -p tcp --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+
+step5:
+sudo iptables -A OUTPUT -p tcp --sport 22 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+
+step6;
+sudo iptables -A INPUT -p tcp -s 15.15.15.0/24 --dport 22 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+
+step7:
+sudo iptables -A OUTPUT -p tcp --sport 22 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+
+step8:
+sudo iptables -A INPUT -p tcp -s 10.0.2.15/24 --dport 873 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+
+step9:
+sudo iptables -A INPUT -p tcp -m multiport --dports 80,443 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+
+step10:
+sudo iptables -A OUTPUT -p tcp -m multiport --dports 80,443 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+
+step11:
+sudo iptables -A INPUT -p tcp -s 15.15.15.0/24 --dport 3306 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+
+step12:
+sudo iptables -A OUTPUT -p tcp --sport 3306 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+
+step13:
+sudo iptables -A INPUT -i eth1 -p tcp --dport 3306 -m conntrack --ctstate NEW,ESTABLISHED -j ACCEPT
+sudo iptables -A OUTPUT -o eth1 -p tcp --sport 3306 -m conntrack --ctstate ESTABLISHED -j ACCEPT
+
+
+to check output:
+sudo iptables -L OUTPUT -v -n --line-numbers

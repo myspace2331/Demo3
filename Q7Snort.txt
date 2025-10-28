@@ -1,0 +1,64 @@
+Experiment no. 7: To study Intrusion Detection system SNORT and its log analysis.
+
+Step 1: System update
+        sudo apt-get update
+        sudo apt-get dist-upgrade -y
+
+Step 2: Install Snort
+        sudo apt-get install -y snort
+
+Step 3: Find your network interface and IP
+        ip addr show or hostname -I
+        ip -4 addr show | grep inet
+
+Step 4: Edit snort.conf — set HOME_NET and rule paths
+        sudo vi /etc/snort/snort.conf
+        # Set: ipvar HOME_NET 192.168.43.0/24
+        # Ensure rule paths and include $RULE_PATH/local.rules
+
+Step 5: Create local.rules for ICMP test
+        sudo mkdir -p /etc/snort/rules/iplists
+        sudo tee /etc/snort/rules/local.rules > /dev/null <<'EOF'
+        alert icmp any any -> $HOME_NET any (msg:"ICMP test"; sid:1000001; rev:1; classtype:icmp-event;)
+        EOF
+        → Simple rule ping pe alert generate karega.
+
+Step 6: Test Snort configuration (syntax check)
+        sudo snort -T -c /etc/snort/snort.conf
+        → Config aur rules syntax check karta hai.
+
+Step 7: Start Snort in IDS console mode
+        sudo snort -A console -i <iface> -c /etc/snort/snort.conf
+        → Snort console pe real-time alerts dikhega (<iface> = interface name).
+
+Step 8: Generate test alert (from another system)
+        ping -c 4 <snort_machine_IP>
+        → “ICMP test” alert aana chahiye console me.
+
+Step 9: Check Snort logs
+        ls -l /var/log/snort
+        sudo tail -n 200 /var/log/snort/alert
+        sudo tail -f /var/log/snort/alert
+        → Alerts aur logs /var/log/snort me milenge.
+
+Step 10: Optional port scan test
+         nmap -sS -Pn -T4 <snort_machine_IP>
+         → Port scan se aur alerts generate honge.
+
+Step 11: Stop Snort
+         Press Ctrl + C in console
+         → Snort gracefully stop ho jayega.
+
+Exam Tips:
+- HOME_NET sahi set karo.
+- Snort -T run karke errors check karo.
+- Correct interface (-i <iface>) specify karo.
+- Logs /var/log/snort me check karo.
+ls -l (list all log files)
+sudo cat /var/log/snort/alert
+sudo tail -f /var/log/snort/alert
+
+
+Safety Note:
+Sirf apni test VM ya jahan permission ho wahan hi perform karo.
+Unauthorized systems pe illegal/ unethical hai.

@@ -1,0 +1,64 @@
+Experiment No. 1: IP Spoofing and ARP Spoofing over a Local Area Network
+
+Part 1: IP Spoofing Simulation (Using Netkit)
+cd Downloads
+cd netkit
+ls -> check_configuration.sh file should be there 
+./check_configuration  (keep copying and running command until warning comes)
+
+
+Step 1: Create the LAN Network and VMs (PC1, PC2, PC3)
+        vstart pc1 --eth0 A (if not work vstart pc1 --eth0==A)
+        vstart pc2 --eth0 A
+        vstart pc3 --eth0 A
+
+Step 2: Assign IP Addresses
+        Host,Command
+        On PC1:, ,pc1:# ifconfig eth0 192.168.1.11 
+        On PC2:, ,pc2:# ifconfig eth0 192.168.1.12 
+        On PC3:, ,pc3:# ifconfig eth0 192.168.1.13 
+
+Step 3: Ping without Spoofing (Baseline Check)
+        pc1:# ping 192.168.1.13
+
+Step 4: Configure IP Spoofing
+        pc1:# iptables -t nat -A POSTROUTING -p icmp -j SNAT --to-source 192.168.1.12(on pc1)
+
+Step 5: Start Packet Capture on Victim (PC2)
+        pc2:# tcpdump -i any (or tcpdump -i any -xX icmp)
+
+Step 6: Execute Spoofed Ping
+        pc1:# ping 192.168.1.13 ( or use this  hping3 -l --flood 192.168.1.13)
+
+Step 7: Observe Results and Conclusion
+        ... IP 192.168.1.12 > 192.168.1.13: ICMP echo request, ...
+        ... IP 192.168.1.13 > 192.168.1.12: ICMP echo reply, ... [cite: 153]
+
+Conclusion: The simulation successfully demonstrated that by spoofing PC2's IP address on PC1, the server (PC3) sends its response back to the victim host (PC2), even though PC1 initiated the communication.
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Part 2: ARP Spoofing Simulation (Using arpwatch)
+
+Step 1: Install arpwatch
+        apsit@apsit-HP-280-G2-MT-Legacy:$ sudo apt-get install arpwatch
+
+Step 2: Check arpwatch Status
+        apsit@apsit-HP-Notebook:~$ service arpwatch status
+
+Step 3: Monitor the System Log
+        apsit@apsit-HP-Notebook:~$ tail -f /var/log/syslog
+
+Step 4: Initial Ping (Establish IP/MAC Pair)
+        apsit@apsit-HP-Notebook:~$ ping 192.168.1.130
+
+Step 5: Change the MAC Address
+        apsit@apsit-HP-Notebook:~$ sudo ifconfig enp1s0 hw ether 00:1a:ff:0a:e7:1b
+
+Step 6: Ping Again (Trigger Alert)
+        apsit@apsit-HP-Notebook:~$ ping 192.168.1.130
+
+Step 7: Observe arpwatch Log Entry
+        Jul 19 10:20:41 apsit-HP-Notebook arpwatch: changed ethernet address 192.168.1.82 00:1a:ff:0a:e7:1b (00:1a:ff:0a:e7:1c) enp1s0 [cite: 270]
+
+Conclusion: The simulation successfully demonstrated that arpwatch can detect a change in the MAC address associated with an IP address, providing an alert for potential ARP spoofing activity.

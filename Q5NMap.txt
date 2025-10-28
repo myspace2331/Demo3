@@ -1,0 +1,100 @@
+Experiment no. 5: To use nmap for network discovery and security auditing
+
+Part 1
+
+Step 1: Install nmap
+       sudo apt-get install nmap
+
+Step 2: To scan a single system
+        nmap -sP 192.168.104.10 (nmap -sP 192.168.104.10)
+
+Step 3: To see the list of all the hosts that are being scanned
+        nmap -sL 192.168.104.10 192.168.104.12 (List scan that prints the IPs/hostnames in the range without sending probes.)
+
+Step 4: Scan the target for port number 80,21 and 23
+        nmap -p 80,21,23 192.168.104.10
+
+Step 5: To know the open ports on target system
+        nmap --open 192.168.104.10 
+
+Step 3: To see the list of all the hosts that are being scanned
+        nmap -sL 192.168.104.10 192.168.104.12
+
+Step 4: Scan the target for port number 80,21 and 23
+        nmap -p 80,21,23 192.168.104.10
+
+Step 5: To know the open ports on target system
+        nmap -open 192.168.104.10
+
+Step 6: Scans the N highest-ratio ports found in nmap-services file
+        nmap --top-ports 2 192.168.104.10  (Scans the two most commonly used ports)
+
+Part 2: Nmap scanning techniques
+
+Step 1: TCP SYN Scan (-sS)
+        sudo nmap -sS 192.168.104.10 (Performs a TCP SYN (stealth) scan by sending SYNs and observing SYN/ACKs without completing the handshake.)
+
+Step 2: TCP connect() scan(-sT)
+        sudo nmap -sT 192.168.104.10 (Performs a TCP connect() scan that completes full handshakes using the OS networking stack.)
+
+Step 3: Version detection (-sV)
+        sudo nmap -sV 192.168.104.10 (Runs service/version detection by probing open ports to identify running services and their versions.)
+
+Step 4: Idle Scan (-sI)
+        sudo nmap -sI 192.168.104.10 192.168.104.12
+
+Step 5: OS Detection by using nmap 
+        sudo nmap -o 192.168.104.10 (Enables OS detection (fingerprints TCP/IP stack responses) to guess the target’s operating system and network stack.)
+
+Conclusion: Nmap has ability to cover the very first aspects of penetration testing, which include
+information gathering and enumeration. It is also powerful utility that can be used as a vulnerability
+detector or a security scanner
+
+
+or 
+
+
+5.To use nmap for network discovery and security auditing.
+
+step1:
+install nmap
+sudo apt-get install nmap
+
+step2:
+nmap -sP 10.0.2.15--->system ip
+
+step3:
+nmap -sP 10.0.2.15/24
+
+step4:
+nmap -p 80,21,23 10.0.2.15
+
+step5:
+nmap -open 10.0.2.15
+
+step6:
+nmap --top-ports 5 10.0.2.15
+
+step7:
+nmap -sS 5 10.0.2.15
+
+step8:
+sudo nmap -sS 5 10.0.2.15
+
+step9:
+sudo nmap -sT 5 10.0.2.15
+
+step10:
+sudo nmap -sU 5 10.0.2.15
+
+step11:
+sudo nmap -sV 5 10.0.2.15
+
+step12:
+sudo nmap -sI 5 10.0.2.15
+
+step13:
+sudo nmap -O 5 10.0.2.15
+
+step14:
+nmap -sP 192.168.43.32 192.168.43.169

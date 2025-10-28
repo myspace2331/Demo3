@@ -1,0 +1,63 @@
+SPOOFING:
+A spoofing attack is when a malicious party impersonates another device or user on a network in order to launch attacks against network hosts, steal data, spread malware or bypass access controls. 
+IP Spoofing:
+In an IP address spoofing attack, an attacker sends IP packets from a false or “spoofed” source address. DOS stacks often use IP spoofing to overload network.
+MAC Spoofing:
+ARP is short form of Address Resolution Protocol. This is a protocol that is used for mapping IP addresses to MAC (Media Access Control) addresses for transmitting data .ARP spoofing is when a device MAC address  is mapped to other IP address so other machines send their traffic to the wrong place.
+
+SQUID:
+Squid is an open-source proxy server that caches frequently visited web pages, filters traffic, and performs DNS lookups. It supports all major protocols, such as HTTP, HTTPS, and FTP.
+Squid is a web proxy server and procides caching service. It sits between users and the internet to store (cache) web content, control access and improves security.
+ACL:An ACL is a set of rules that control who can access what in a system or network. It decides which users, IPs, or devices are allowed or denied to use certain resources or services.
+
+FIREWALL & IPTABLES:
+A firewall is a network security system designed to prevent unauthorized access to or from a private network.
+A firewall is a security system that monitors and controls network traffic based on set rules. It acts like a barrier between your computer/network and the internet, allowing safe traffic and blocking harmful or unauthorized access. iptables is a tool used to set up and manage the firewall rules.
+Table and Purpose
+filter - The default table, used for blocking or allowing traffic (main firewall rules).
+nat - Used for Network Address Translation (changing source/destination IP, e.g., internet sharing).
+mangle - Used for packet modification (change headers, set QoS bits).
+Each table has chains, which represent points where packets can be filtered(In iptables, chains represent the points where packets are checked and filtered)
+Chain	When it’s used
+INPUT	For packets coming into the system.
+OUTPUT	For packets leaving the system.
+FORWARD	For packets passing through (router/firewall).
+PREROUTING	For packets before routing decisions.
+POSTROUTING	For packets after routing decisions.
+
+NMAP:
+Nmap (Network Mapper) is a network scanning tool used to find computers, devices, and open ports on a network. It helps identify which services (like web, SSH, or FTP) are running on those devices.
+Nmap is commonly used by system administrators for network monitoring, troubleshooting, and security auditing to detect vulnerabilities or unauthorized system.
+
+HPING3:
+hping3 is a network tool used to send custom TCP/IP packets for testing, scanning, and security auditing. hping3 can be used to test or perform DOS attacks.
+hping3 should be used to… 
+Perform ping or traceroute using TCP, UDP, or ICMP packets.
+Exploit known vulnerabilties of TCP/IP stacks
+Test firewalls and its rules
+Analyze networks
+
+MD5(Message Digest 5):
+MD5 is a widely used cryptographic hash function that takes an input (like a file or message) and produces a 128-bit (32-character) unique hash value.
+It is mainly used to check data integrity — ensuring that the content has not been altered or corrupted.
+SHA(Secure Hash Algorithm)
+SHA-1 is a cryptographic hash function that converts data into a 160-bit (40-character) hash value.
+
+IPsec:
+IPsec stands for Internet Protocol Security.
+It is a set of protocols used to secure data communication over IP networks by encrypting and authenticating each IP packet.
+It ensures data confidentiality, integrity, and authentication
+Modes of IPsec:
+Transport Mode: Encrypts only the data part (payload) of the IP packet. Used for end-to-end communication (like between two computers).
+Tunnel Mode: Encrypts the entire IP packet (header + payload). Used for network-to-network.
+AH (Authentication Header): Provides authentication and integrity for IP packets but does not encrypt the data.
+ESP (Encapsulating Security Payload): Provides encryption, authentication, and integrity to keep data confidential and secure.
+
+Zphisher: A phishing tool used to create fake login pages to capture usernames and passwords
+John the Ripper: A password-cracking tool that tests password strength by guessing or decrypting hashes — used for security auditing and ethical hacking to find weak passwords.
+
+Wireshark:
+Wireshark is a network protocol analyzer used to capture and inspect data packets traveling across a network in real time. It helps in network troubleshooting, analysis, and security monitoring
+
+Snort:
+Snort is an open-source Intrusion Detection and Prevention System (IDS/IPS) used to monitor network traffic and detect suspicious or malicious activities using predefined rules. It helps in network security by identifying and alerting against attacks like port scans, malware, or unauthorized access.

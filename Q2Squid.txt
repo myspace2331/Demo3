@@ -1,0 +1,55 @@
+Experiment no.2: Squid Proxy Server Configuration with Authentication and Header Filtering
+
+Steps:- 
+
+1. Update and install required packages:
+   sudo apt update
+   sudo apt install squid apache2-utils net-tools -y
+
+2. Backup the original configuration file:
+   cd /etc/squid
+   sudo cp squid.conf squid.conf.copy
+
+3. Edit the Squid configuration file:
+   sudo gedit /etc/squid/squid.conf
+
+   # At line ~993, add:
+   auth_param basic program /usr/lib/squid/basic_ncsa_auth /etc/squid/.htpasswd
+   auth_param basic children 5
+   auth_param basic realm Squid Basic Authentication
+   auth_param basic credentialsttl 5 hours
+   acl password proxy_auth REQUIRED
+   http_access allow password
+
+   # At line ~1198, add:
+   http_access allow lan
+
+   # At line ~5235, add:
+   request_header_access Referer deny all
+   request_header_access X-Forwarded-For deny all
+   request_header_access Via deny all
+   request_header_access Cache-Control deny all
+
+   # At line ~7715, edit:
+   forwarded_for off
+
+   # Confirm default port:
+   http_port 3128
+
+4. Create authentication file:
+   sudo htpasswd -c /etc/squid/.htpasswd vishal
+   (Enter password when prompted)
+
+5. Restart Squid service:
+   sudo systemctl restart squid
+
+6. Configure Firefox browser:
+   - Open Firefox → Settings → Search “Proxy”
+   - Select “Manual proxy configuration”
+   - HTTP Proxy: <your system IP>
+   - Port: 3128
+   - Check “Use this proxy for all protocols”
+   - Click OK
+
+7. (Optional) Monitor access logs:
+   sudo tail -f /var/log/squid/access.log

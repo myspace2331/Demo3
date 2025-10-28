@@ -1,0 +1,32 @@
+Exp10: To simulate a phishing attack using Zphisher
+
+Step 1: To install the tool first go to the desktop directory and then install the tool using the following commands. :
+cd Downloads 
+git clone https://github.com/htr-tech/zphisher.git 
+or 
+git clone --depth=1 https://github.com/htr-tech/zphisher.git
+
+ls 
+cd zphisher
+
+Step 2: Now you are in zphisher directory , use the following command to run the tool: 
+bash zphisher.sh
+
+Step 3: The tool has started running successfully. Now you have to choose the options from the tool for which you have to make the phishing page.
+
+Step 4: From these options, you can choose the number for which you have to create a phishing page. Suppose you want to create a phishing page for Linkedin then choose option 14.
+
+Step 5: Suppose you want to host it on localhost then the first option then type 1. And custom port as n for NO
+
+Step 6: Using Zphisher tool, create a phishing page of Linkdin and get credentials (user id and password) of victim. Now use the browser and open link of localhost as shown in above fig. http://127.0.0.1:8080
+
+
+or 
+
+select type of attack
+eg-insta
+01 login page
+01=localhost
+custom3 port=yes
+choose custom port(3000)
+open the link 

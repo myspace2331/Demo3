@@ -1,0 +1,31 @@
+Exp4: To study analysis of network packets by sing open source sniffing tools like tcpdump and Wireshark in promiscuous and non-promiscuous mode
+
+Installing tcpdump: sudo apt-get install tcpdump (on debian/ubuntu)
+yum install tcpdump (on centos/fedora)
+
+• tcpdump -D : display all available interfaces
+•tcpdump -i wlo1 : capture traffic at the interface “wlo1”
+• tcpdump -i any : capture traffic at any interface
+• tcpdump -i wlo1 port 80 : capture traffic at the interface “wlo1” on port 80
+• tcpdump -i wlo1 tcp : capture only tcp traffic at interface “wlo1”
+• tcpdump -i wlo1 src 192.168.43.169: capture traffic at interface “wlo1” with source IP 192.168.43.169
+
+tcpdump -i wlo1 dst 192.168.43.169 : capture traffic at interface “wlo1” with destination IP 192.168.43.169
+
+To capture only TCP SYN packets: sudo tcpdump -i wlo1 "tcp[tcpflags] & (tcp-syn) != 0" >/home/apsit/Desktop/syn.txt
+
+To capture only TCP ACK packets: sudo tcpdump -i wlo1 "tcp[tcpflags] & (tcp-ack) != 0" >/home/apsit/Desktop/ack.txt
+
+To capture only TCP FIN packets: sudo tcpdump -i wlo1 "tcp[tcpflags] & (tcp-fin) != 0" >/home/apsit/Desktop/fin.txt
+
+To capture only TCP SYN or ACK packets: sudo tcpdump -r "tcp[tcpflags] & (tcp-syn|tcp-ack) != 0"
+
+To capture ssh packet: sudo tcpdump -i wlo1 -x -X -A -nvvv port 22 > ssh.txt
+
+To capture telnet packet: sudo tcpdump -i wlo1 -x -X -A -nvvv port 23 > telnet.txt
+
+Installing wireshark : sudo apt-get install wireshark
+Capture Data Packets in Wireshark: When you first launch Wireshark a welcome screen similar to the one shown above should be visible, containing a list of available network connections on your current device.
+To begin capturing, select the interface and click on Capture button at the top
+Promiscuous mode can be enabled as below:sudo ip link set wlol promisc on
+Promiscuous mode can be disabled as below: sudo ip link set wlol promisc off

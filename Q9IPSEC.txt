@@ -1,0 +1,32 @@
+Exp9: To study and implement IPSEC in Linux CentOS
+
+Step 1: Flush all the rules in iptables and then stop the firewall of CentOS:
+sudo iptables -F
+sudo systemctl stop firewalld or service firewalld stop
+Then check whether fc8.vdi file is present so that we can continue with the experiment further:
+ls -l | grep fc
+If not then copy the file by using the following command:
+rsync -Pav 192.168.18.232:/root/fc8.vdi /root
+
+Step 2: Open the Oracle VirtualBox and select fedora1 and click on start.
+
+Step 3: Open terminal and type 
+system-config-network 
+and by going in devices select eth3 as the interface and save the changes.
+Now after service network restart we can see the network as up.
+service network restart
+
+Step 4: Now ping to your neighbour machine with the help of a simple ping command and see the output. At first nothing is encrypted we can see the output in a readable format.
+
+Step 5: Now do system-config-network and go to IPSec tab for configuring a VPN with your neighbour.
+ Go to New->Nickname->Click on activate->Forward->Host to Host->Forward->Automatic Encryption->Neighbour’s IP Address->Forward->Authentication Key:123456->Forward- >Summary->Apply
+ Remember that these settings should be the same for both systems which are configuring a vpn(except the IP Address)
+
+Step6: : Now select the vpn you configured and then click on Deactivate->Activate->File->Save
+ 
+Step 7: Now when we do system network restart we can see the interface up thus showing that the vpn is configured successfully.
+ 
+Step 8: Now capture packets on one system and ping from another as follows and in the output we can successfully see the AH and ESP protocols along with the encrypted data.
+
+ 
+
